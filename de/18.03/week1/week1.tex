@@ -1,0 +1,60 @@
+% MATH PROBLEMS — copy this folder into LaTeX/math and rename it.
+\documentclass[10pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{amssymb}   % added: needed for \mathbb{R}, \therefore, etc.
+\usepackage{mathtools}
+\usepackage{setspace}
+\singlespacing
+
+\begin{document}
+
+\title{Linear Diff Eq. - Week I}
+\author{Adi R. Pardeshi}
+
+\maketitle
+
+\section*{Topic 1 - Intro to Diff Eq.}
+\subsection{Problem 1}
+(a) Even thought $\frac{dy}{dx}$ is NOT a fraction I'll pretend and solve it.
+\begin{align}
+  \frac{dy}{dx} = x(y-2)^2
+\end{align}
+$$\frac{dy}{(y-2)^2} = dx\,x$$
+\text{let $u = y-2$}
+$$\frac{du}{u^2} = dx\,x$$
+$$\int u^{-2}\ du = \int x\ dx$$
+$$-u^{-1} = \frac{x^2}{2} + C$$
+$$-\frac{1}{y-2} = \frac{x^2}{2}+C$$
+$$y=2 -\frac{2}{x^2 + C}$$
+$y=2$ is also a solution.
+\\
+(b) $y=2$ is also a solution, but lost due to sloppy algebra used in "separation of variables"(we divided by 0 in the case $y= 2$).
+(c) 
+$$
+y(x) = 
+\begin{cases} 
+  2 - \dfrac{2}{x^2 + 2C} & \text{where } C \text{ is a constant} \\[8pt]
+  2 & \text{is a constant solution}
+\end{cases}
+$$
+(d) $$\frac{dy}{dx} = x(y-2)^2$$
+$$4x(x^2+C)^{-2} = x(\frac{2}{x^2+C})^2$$
+$$\frac{4x}{(x^2+C)^2} = \frac{4x}{(x^2+C)^2}$$
+Verified.
+\subsection{Problem 2}
+(a) $\frac{dx}{dt} = 3x \implies \frac{dx}{3x} = dt$
+\\ $= \frac{1}{3}\ln x = t + C \implies x = e^Ce^{3t}$
+\\  $=x = Ce^{3t}$
+\subsection{Problem 3}
+Sol is just Newtons grav. We ignore vector dir here.
+$$m\frac{d^2h}{dt} = \frac{GmM_e}{(h+R_e)^2}$$
+
+\section*{Topic 2 - }
+
+\begin{align*}
+  (a + b)^2 &= a^2 + 2ab + b^2 \\
+            &\ge 4ab.
+\end{align*}
+
+\end{document}
