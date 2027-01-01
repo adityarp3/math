@@ -1,0 +1,70 @@
+% MATH PROBLEMS — copy this folder into LaTeX/math and rename it.
+\documentclass[10pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{amssymb}   % added: needed for \mathbb{R}, \therefore, etc.
+\usepackage{mathtools}
+\usepackage{setspace}
+\doublespacing
+
+\begin{document}
+
+\title{Problem Set 3}
+\author{Adi R. Pardeshi}
+
+\maketitle
+
+\section*{Distributions and Expected Values for Discrete
+Random Variables}
+
+(1) Consider flipping a fair coin, where r.v. $X$ maps heads to 1 and tails to 0, $Y$ maps heads to 0 and tails to one. Then $X \sim Bern(1/2)$ and $Y \sim Bern(1/2)$ but since $Y = 1 - X \implies Y \ne X$.
+\\
+(2) $X$ and $Y$ have the same distribution since P(any day of the week) is the same for both and all days of the week. $P(X < Y) = P(X \ne 7) = \frac{6}{7}$
+\\
+(3) $X-1 \sim Geom(p)$. PMF is $P(X=k) = p(1-p)^{k-1}$. The CDF can be obtained by summing up the PMF from k to x.
+\\
+(4) Yes. Consider $X$ is 0 with a large probability, but very large with a small probability. And if Y maps all values in between, then $Y > X$ with a probability of our picking but $<1$.
+\\
+(5)$$E[X] = \sum\limits_{n=0}^{+\infty} x \cdot p(x)$$
+$$\sum\limits_{n=0}^{+\infty} (1-F(n)) = \sum\limits_{n=0}^{+\infty} (1-(P(X \le n)))$$
+$$= \sum\limits_{n=0}^{+\infty} P(X > n) = \sum\limits_{n=0}^{+\infty}\sum\limits_{k=n+1}^{+\infty} P(X=k)$$
+$$\sum\limits_{n=0}^{+\infty} (1-F(n)) = \sum\limits_{k=1}^{+\infty} kP(X=k) = E[X]$$
+\\
+(6)
+Since $P(X > n) = 1/n$,
+$$E[X] = \sum\limits_{n=0}^{+\infty} P(X > n) = P(X>0) + \sum\limits_{n=1}^{+\infty} P(X > n) = 1 + \sum\limits_{n=1}^{+\infty}1/n = +\infty$$
+
+
+
+\section*{Indicator Random Variables and Linearity of
+Expectation}
+
+(1) Let $X_1,...,X_{365}$ be the random varibles : $X_d$ = \# of people born on that day. Then $X_d \sim \text{Bin}(50, 1/365)$. Then let $I_d$ be indicator r.v. : $X_d \ge 2 \implies I_d = 1$, $0$ otherwise. Then $E[I]$ is expected number of $I_d$. 
+$$E[I] = 365 \cdot (P(I_d = 1) + 0(P(I_d = 0)))$$
+ by linearity of expectation. 
+ $$P(I_d = 1) = P(X_d \ge 2) = (1 - P(X_d = 0) - P(X_d = 1))$$ and $$(1 - P(X_d = 0) - P(X_d = 1)) = (1 - (\binom{50}{0}(1/365)^{0}(364/365)^50) - (\binom{50}{1}(1/365)(364/365)^{49}))$$ ie. $$P(I_d = 1) = 1 - \frac{364}{365}^{50} - 50 \cdot (\frac{1}{365})(\frac{364}{365})^{49}$$
+ Then the expected days ie $$ E[I] = 365 \cdot [1 - \frac{364}{365}^{50} - 50 \cdot (\frac{1}{365})(\frac{364}{365})^{49}]$$
+\\
+(2)
+ Let $X_1,...,X_{20}$ be the random varibles : $X_s$ = \# of bags that student s got. And let $I_s$ be the indicator random variable that $I_s = 1 \text{ when } X_s \ge 1$. Then we know that each $X_s \sim \text{Bin}(20, 1/20)$ and $E[X_s] = np = 1$. Then $E[X_1 + X_2 + X_3] = 3$ by linearity of $E[X]$. Average \# of students with at least 1 bag is $E[I_1 + ... + I_20] = 2= \cdot E[I_s] = 20 \cdot (1 - (\frac{10}{20})^{20})$
+\\
+
+(3) 200 free ends, and decrease by 2 each step. 100 knots needed to form a loop/longer shoelace. Let $I_j$ be the indicator r.v. for step j if a new loop is formed. Let n be the number of free ends, then $P(new loop) = \frac{n}{\binom{2n}{2}}$. $$E[I_1+...+I_100] = \sum\limits_{n = 1}^{100} \frac{n}{\binom{2n}{2}}$$
+\\
+
+(4) Let $I_j$ be the indicator r.v. for each location j. $I_j = 1$ when location empty. Then $P(I_j = 1) = (1-\frac{1}{n})^k$. Expected locations with no stores is $E[I_1 + ... + I_n] = n E[I_j] = n (1-\frac{1}{n})^k$. For exactly 1 phone number: $P(1 phone) = k(\frac{1}{n})(1 - \frac{1}{n})^{k-1}$ then let $O_j$ be the indicator r.v for exactly 1 phone number. $E[O_1+...+O_n] = k(1 - \frac{1}{n})^{k-1}$. Expected locations with more than 1 numbers = n, since each location must be one of the three possible outcomes, 0, 1, >1. Expected more than 1: $= n - E[I_1 + ... + I_n] - E[O_1+...+O_n]$.
+
+\section*{Homework Problems}
+(1) $G(x) = P(X \le x) - P(X = x) = F(x) - (P(X = x))$ Or just take the left limit of $F(x)$.
+\\
+(2) $H$ = \# of hatches, $R$ = \# of survived chicks. $H \sim Bin(n, r) \text{ and } R \sim Bin(n, rp)$ then PMF $H$ is $\binom{n}{k}p^k(1-p)^{n-k}$. And PMF $R$ is $\binom{n}{k}(pr)^k(1-pr)^{n-k}$.
+\\
+(3) $E[X] = 3$
+\\
+(4) Let $I_j$ be the indicator that the jth box is empty. Then $P(I_j = 1) = (1 - \frac{1}{n})^k$. $E[I_1+...+I_n] = n(1-\frac{1}{n})^k$ by linearity.
+\\
+(4) $$P(X=x \mid X+Y = r) = \frac{P(X+Y = r \mid X = x)P(X = x)}{P(X+Y = r)}$$
+$$= \frac{P(Y = r-x)P(X=x)}{P(X+Y = r)}$$
+Since $X \sim Bin(m,p)$ and $Y \sim Bin(n,p)$ where $p = p_1 = p_2$ by assumption, using independance, $X+Y \sim Bin(n+m, p)$ thus $$P(X=x \mid X+Y = r) =  \frac{\binom{n}{r-x}p^{r-x}(1-p)^{n-r+x}\binom{m}{x}p^x(1-p)^{m-x}}{\binom{m+n}{r}p^r(1-p)^{m+n-r}}$$
+$$ = \frac{\binom{m}{x}\binom{n}{r-x}}{\binom{m+n}{r}}$$
+\end{document}
