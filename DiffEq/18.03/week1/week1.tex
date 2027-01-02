@@ -16,7 +16,7 @@
 
 \section*{Topic 1 - Intro to Diff Eq. (Day I)}
 \subsection{Problem 1}
-(a) Even thought $\frac{dy}{dx}$ is NOT a fraction I'll pretend and solve it.
+(a) Even thought $\frac{dy}{dx}$ is NOT a fraction I'll pretend it is and solve it.
 \begin{align}
   \frac{dy}{dx} = x(y-2)^2
 \end{align}
@@ -160,5 +160,36 @@ $$|y| = e^Ce^{x^2}
 \implies y = \pm e^Ce^{x^2}$$
 $y = 0$ is also a solution, lost when we divided by 0 ignoring algebraic rules :).
 
+\section*{Topic 3 - Input Response}
+\subsection{Problem 1}
+$x(t)' = 6\frac{g}{min} - 3\frac{1}{min}\cdot\frac{x(t)}{V}\frac{g}{l}$
+\\
+$V = 60$
+
+$$x' = 6 - \frac{x}{20} \implies x' + \frac{x}{20} = 6$$
+$$x = e^{-t/20} \int \frac{6}{e^{-t/20}}dt + Ce^{-t/20}$$
+$$x(t) = e^{-t/20}(120e^{-t/20}) + Ce^{-t/20}$$
+$$x(t) = 120 + Ce^{-t/20}$$
+$$\text{Since x(0) = 0, } x(t) = 120 + 120e^{-t/20}$$
+
+\subsection{Problem 2}
+To show DE satisfies superposition:
+$$x'' + 8x'+7x = f(t)$$
+$\text{Let }x_1\text{ satisfy }f_1(t)\text{ and }x_2\text{ satisfy }f_2(t)$ Then the following must hold true:
+$$(c_1x_1+c_2x_2)''+ 8(c_1x_1 + c_2x_2)'+7(c_1x_1+c_2x_2) = c_1f_1+c_2f_2$$
+$$c_1x_1'' + c_2x_2'' + 8c_1x_1'+8c_2x_2'+7c_1x_1+7c_2x_2 = c_1f_1+c_2f_2$$
+$$c_1(x_1''+8x_1'+7x_1) + c_2(x_2''+8x_2'+7x_2) = c_1f_1+c_2f_2$$
+$$c_1f_1+c_2f_2 = c_1f_1+c_2f_2$$
+Since: $f_1 = x_1''+8x_1'+7x_1$ and $f_2 = x_2''+8x_2'+7x_2$.
+
+\subsection{Problem 3}
+To show that the Nonlinear DE does NOT satisfy superposition:
+$$y'+y^2=q(t)$$
+Suppose it did, then let $y_1$ satisfy for $q_1(t)$ and let $y_2$ satisfy for $q_2(t)$. Then,
+$$(c_1y_1+c_2y_2)'+(c_1y_1+c_2y_2)^2 = c_1q_1(t) + c_2q_2(t)$$
+$$c_1y_1'+c_2y_2' + (c_1^2y_1^2+2c_1c_2y_1y_2+c_2^2y_2^2) = c_1q_1 + c_2q_2$$
+$$(c_1y_1' + c_1y_1^2) + (c_1^2-c_1)y_1^2 + (c_2y_2'+c_2y_2^2)+ (c_2^2-c_2)y_2^2 +2c_1c_2y_1y_2 = c_1q_1 + c_2q_2$$
+$$ \implies c_1q_1+c_2q_2 +(c_1^2-c_1)y_1^2 + (c_2^2-c_2)y_2^2 + 2c_1c_2y_1y_2 \ne c_1q_1 + c_2q_2$$
+ie. superposition does not hold for nonlinear de.
 
 \end{document}

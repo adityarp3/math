@@ -1,0 +1,40 @@
+\documentclass[10pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{setspace}
+\doublespacing
+
+\begin{document}
+
+\title{Problem Set 5}
+\author{Adi R. Pardeshi}
+
+\maketitle
+
+\section*{Poisson Distribution and Poisson Paradigm}
+
+Note: Poisson Process PMF = $P(Y(t) = k) = \frac{e^{-\lambda t}(\lambda t)^{k}}{k!}$
+\\
+1. Distribution is $Poisson(\lambda t)$ where $\lambda = 20 \cdot 5 = 100$. And $P(\text{No raindrops in 1/20 mins}) = e^{-5}$
+\\
+2. 
+\\
+(a) Let $I_j$ be the event for student j if student j has the same seat for both classes. Than, 
+$$P(N = 0) = 1 - P(\bigcup_{j=1}^{100} I_j)$$
+$$P(\bigcup_{j=1}^{100} I_j) = \sum_{j=1}^{100}(-1)^{j-1}\binom{100}{j}P(\bigcap_{k=1}^{j}I_k)$$
+$$ P(N = 0) = 1 - \sum_{j=1}^{100}(-1)^{j-1}\binom{100}{j}\frac{(100-j)!}{100!}$$
+\\
+(b) $P(I_j = 1) = \frac{1}{100}$ where $I_i$ are weakly dependant. Then $N$ is close to $Pois(\lambda)$ where $\lambda = E[N] = 100 \cdot E[I_j] = 1$. Then $P(N = 0) \approx e^{-1}$.
+\\
+(c)
+$P(N\ge2) = 1 - P(N=0) - P(N=1) = 1 - e^{-1} - e^{-1}$.
+\section*{Problem 2}
+
+\begin{align*}
+  (a + b)^2 &= a^2 + 2ab + b^2 \\
+            &\ge 4ab.
+\end{align*}
+
+\end{document}
